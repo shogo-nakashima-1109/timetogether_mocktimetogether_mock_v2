@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大切な人との時間 - Family Time</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f4 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(76, 175, 80, 0.15);
+            overflow: hidden;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+            color: white;
+            padding: 24px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .header .subtitle {
+            font-size: 13px;
+            opacity: 0.95;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .content {
+            padding: 24px 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #2e7d32;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #c8e6c9;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #66bb6a;
+            box-shadow: 0 0 0 3px rgba(102, 187, 106, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .upload-btn:hover {
+            background: #c8e6c9;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            background: white;
+            color: #4caf50;
+            border: 2px solid #4caf50;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 12px;
+        }
+
+        .btn-secondary:hover {
+            background: #e8f5e9;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe0b2 100%);
+            border-left: 4px solid #ff9800;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .summary-card h3 {
+            color: #e65100;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card ul {
+            list-style: none;
+        }
+
+        .summary-card li {
+            color: #bf360c;
+            font-size: 14px;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .summary-card li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        .person-card {
+            background: linear-gradient(135deg, #f1f8f4 0%, #e8f5e9 100%);
+            border: 2px solid #c8e6c9;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .person-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.15);
+            border-color: #81c784;
+        }
+
+        .person-card h3 {
+            color: #2e7d32;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .person-card .meta {
+            color: #66bb6a;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .person-card .info {
+            color: #1b5e20;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .person-card .action {
+            color: #4caf50;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .detail-section {
+            background: #f9fdf9;
+            border: 2px solid #e8f5e9;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .detail-section h3 {
+            color: #2e7d32;
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .detail-section h3:before {
+            content: "🌿";
+            margin-right: 8px;
+        }
+
+        .detail-section ul {
+            list-style: none;
+        }
+
+        .detail-section li {
+            color: #1b5e20;
+            font-size: 14px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e8f5e9;
+        }
+
+        .detail-section li:last-child {
+            border-bottom: none;
+        }
+
+        .link-btn {
+            color: #4caf50;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        .link-btn:hover {
+            text-decoration: underline;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-group button {
+            flex: 1;
+        }
+
+        .todo-item {
+            background: white;
+            border: 2px solid #c8e6c9;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .todo-item h4 {
+            color: #2e7d32;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .todo-item .priority {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #fff3e0;
+            color: #e65100;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .todo-item .priority.high {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .todo-item .priority.medium {
+            background: #fff9e6;
+            color: #f57c00;
+        }
+
+        .todo-item .reason {
+            color: #558b2f;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .todo-item button {
+            padding: 8px 20px;
+            background: #66bb6a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .todo-item button:hover {
+            background: #4caf50;
+        }
+
+        .calendar-option {
+            background: white;
+            border: 2px solid #c8e6c9;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .calendar-option:hover {
+            border-color: #66bb6a;
+            background: #f1f8f4;
+        }
+
+        .calendar-option input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .rating {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .rating span {
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .rating span:hover {
+            transform: scale(1.2);
+        }
+
+        .profile-header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .profile-header h2 {
+            color: #1b5e20;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .profile-header .meta {
+            color: #558b2f;
+            font-size: 15px;
+        }
+
+        .add-btn {
+            background: #81c784;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        .add-btn:hover {
+            background: #66bb6a;
+        }
+
+        .add-btn:before {
+            content: "＋";
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .optional-label {
+            color: #81c784;
+            font-size: 12px;
+            font-weight: normal;
+            margin-left: 8px;
+        }
+
+        .info-card {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 0. 大切な人登録画面 -->
+        <div id="screen-register" class="screen active">
+            <div class="header">
+                <h1>大切な人を登録</h1>
+                <p class="subtitle">誰との時間を大切にしたいですか?</p>
+            </div>
+            <div class="content">
+                <div class="form-group">
+                    <label>名前</label>
+                    <input type="text" id="name" placeholder="例：山田 母">
+                </div>
+                <div class="form-group">
+                    <label>写真</label>
+                    <span class="upload-btn">📷 写真をアップロード</span>
+                </div>
+                <div class="form-group">
+                    <label>関係性</label>
+                    <select id="relation">
+                        <option>親</option>
+                        <option>子ども</option>
+                        <option>パートナー</option>
+                        <option>友人</option>
+                        <option>祖父母</option>
+                        <option>兄弟姉妹</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>年齢</label>
+                    <input type="number" id="age" placeholder="68">
+                </div>
+                <div class="form-group">
+                    <label>住んでいる場所</label>
+                    <input type="text" id="location" placeholder="例：名古屋">
+                </div>
+                <div class="form-group">
+                    <label>会う頻度</label>
+                    <select id="frequency">
+                        <option>毎週</option>
+                        <option>隔週</option>
+                        <option>毎月</option>
+                        <option>年に数回</option>
+                        <option>年に1回</option>
+                    </select>
+                </div>
+                <div class="info-card">
+                    💡 以下は任意項目です
+                </div>
+                <div class="form-group">
+                    <label>一緒にしたいこと <span class="optional-label">(任意)</span></label>
+                    <input type="text" id="activities" placeholder="例：温泉 / 食事">
+                </div>
+                <div class="form-group">
+                    <label>移動負担 <span class="optional-label">(任意)</span></label>
+                    <select id="mobility">
+                        <option>問題なし</option>
+                        <option>少なめ</option>
+                        <option>配慮が必要</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>健康面メモ <span class="optional-label">(任意)</span></label>
+                    <textarea id="health" placeholder="例：腰痛があるため長時間の移動は控えめに"></textarea>
+                </div>
+                <button class="btn-primary" onclick="goToHome()">登録する</button>
+            </div>
+        </div>
+
+        <!-- 1. ホーム画面 -->
+        <div id="screen-home" class="screen">
+            <div class="header">
+                <h1>誰と過ごす時間をつくる</h1>
+                <p class="subtitle">大切な人との時間を見つめる</p>
+            </div>
+            <div class="content">
+                <div class="summary-card">
+                    <h3>📅 今月の気になる相手</h3>
+                    <ul>
+                        <li>母：あと11回前後、お正月を一緒に迎えられる</li>
+                        <li>子ども：家族旅行しやすい時期 あと5年ほど</li>
+                        <li>友人A：最後に会ってから 142日</li>
+                    </ul>
+                </div>
+
+                <div class="person-card" onclick="goToDetail('mother')">
+                    <h3>母</h3>
+                    <div class="meta">親 • 68歳 • 名古屋</div>
+                    <div class="info">最後に会った日：2026年4月10日</div>
+                    <div class="info">💡 残り機会：お正月を一緒に約11回</div>
+                    <div class="action">→ 今月中に食事候補を1つ入れる</div>
+                </div>
+
+                <div class="person-card" onclick="goToDetail('child')">
+                    <h3>子ども</h3>
+                    <div class="meta">子 • 8歳</div>
+                    <div class="info">💡 今しかない時間：長期旅行しやすい時期</div>
+                    <div class="action">→ 夏休みの計画を立てる</div>
+                </div>
+
+                <div class="person-card" onclick="goToDetail('friend')">
+                    <h3>友人A</h3>
+                    <div class="meta">友人 • 東京</div>
+                    <div class="info">最後に会った日：2025年11月20日</div>
+                    <div class="info">📍 142日会えていません</div>
+                    <div class="action">→ 近況を連絡してみる</div>
+                </div>
+
+                <button class="add-btn" onclick="goToScreen('screen-register')">新しい人を登録</button>
+            </div>
+        </div>
+
+        <!-- 2. 相手詳細画面 -->
+        <div id="screen-detail" class="screen">
+            <div class="header">
+                <button class="back-btn" onclick="goToHome()">←</button>
+                <h1>母</h1>
+                <p class="subtitle">親 • 68歳 • 名古屋</p>
+            </div>
+            <div class="content">
+                <div class="detail-section">
+                    <h3>残り機会の目安</h3>
+                    <ul>
+                        <li>⏰ お正月を一緒に過ごせる機会：あと11回前後</li>
+                        <li>🏨 1泊旅行に行きやすい時期：あと7年ほど</li>
+                        <li>🍽️ 外食を一緒に楽しめる機会：あと数十回</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h3>一緒にしたいこと</h3>
+                    <ul>
+                        <li>♨️ 温泉に行く</li>
+                        <li>🎂 誕生日に食事</li>
+                        <li>📷 昔の写真を整理する</li>
+                        <li>🌸 桜を見に行く</li>
+                    </ul>
+                    <span class="link-btn" onclick="goToTodoList()">→ 一覧を見る</span>
+                </div>
+
+                <div class="detail-section">
+                    <h3>最近の記録</h3>
+                    <ul>
+                        <li>📅 4/10 一緒に食事（満足度 ★★★★☆）</li>
+                        <li>📅 1/2 お正月で帰省（満足度 ★★★★★）</li>
+                        <li>📅 11/23 紅葉狩り（満足度 ★★★★☆）</li>
+                    </ul>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="goToSchedule()">予定を入れる</button>
+                    <button class="btn-secondary" onclick="goToRecord()">時間を記録</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 一緒にしたいこと一覧 -->
+        <div id="screen-todolist" class="screen">
+            <div class="header">
+                <button class="back-btn" onclick="goToDetail()">←</button>
+                <h1>母としたいこと</h1>
+                <p class="subtitle">実現したい時間のリスト</p>
+            </div>
+            <div class="content">
+                <div class="todo-item">
+                    <h4>♨️ 温泉に行く</h4>
+                    <span class="priority high">今やりやすさ：高</span>
+                    <div class="reason">💭 理由：移動負担がまだ少ない時期</div>
+                    <button onclick="goToSchedule()">予定化する</button>
+                </div>
+
+                <div class="todo-item">
+                    <h4>📷 昔の写真を一緒に見る</h4>
+                    <span class="priority medium">今やりやすさ：中</span>
+                    <div class="reason">💭 理由：じっくり時間が取れるタイミングで</div>
+                    <button onclick="goToSchedule()">予定化する</button>
+                </div>
+
+                <div class="todo-item">
+                    <h4>🎂 誕生日に外食する</h4>
+                    <span class="priority high">今やりやすさ：高</span>
+                    <div class="reason">💭 理由：誕生日まであと2ヶ月</div>
+                    <button onclick="goToSchedule()">予定化する</button>
+                </div>
+
+                <div class="todo-item">
+                    <h4>🌸 桜を見に行く</h4>
+                    <span class="priority medium">今やりやすさ：中</span>
+                    <div class="reason">💭 理由：来年の春がおすすめ</div>
+                    <button onclick="goToSchedule()">予定化する</button>
+                </div>
+
+                <button class="add-btn">新しいアイデアを追加</button>
+            </div>
+        </div>
+
+        <!-- 4. 予定化・日程調整 -->
+        <div id="screen-schedule" class="screen">
+            <div class="header">
+                <button class="back-btn" onclick="goToDetail()">←</button>
+                <h1>予定を入れる</h1>
+                <p class="subtitle">大切な時間を確保する</p>
+            </div>
+            <div class="content">
+                <div class="form-group">
+                    <label>相手</label>
+                    <input type="text" value="母" readonly style="background:#f5f5f5">
+                </div>
+                <div class="form-group">
+                    <label>したいこと</label>
+                    <select>
+                        <option>温泉</option>
+                        <option>食事</option>
+                        <option>写真整理</option>
+                        <option>誕生日祝い</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>候補日を選択</label>
+                    <div class="calendar-option">
+                        <input type="radio" name="date" id="date1" checked>
+                        <label for="date1" style="cursor:pointer;">📅 5月18日(土)</label>
+                    </div>
+                    <div class="calendar-option">
+                        <input type="radio" name="date" id="date2">
+                        <label for="date2" style="cursor:pointer;">📅 6月1日(土)</label>
+                    </div>
+                    <div class="calendar-option">
+                        <input type="radio" name="date" id="date3">
+                        <label for="date3" style="cursor:pointer;">📅 6月15日(土)</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>所要時間</label>
+                    <select>
+                        <option>半日</option>
+                        <option>1日</option>
+                        <option>1泊2日</option>
+                        <option>2泊3日</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>移動負担</label>
+                    <select>
+                        <option>少なめ</option>
+                        <option>普通</option>
+                        <option>長め</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>カレンダーに追加</label>
+                    <select>
+                        <option>ON（自動追加）</option>
+                        <option>OFF</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>リマインド</label>
+                    <select>
+                        <option>1週間前</option>
+                        <option>3日前</option>
+                        <option>前日</option>
+                        <option>なし</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="confirmSchedule()">予定を確定する</button>
+            </div>
+        </div>
+
+        <!-- 5. 過ごした時間の記録 -->
+        <div id="screen-record" class="screen">
+            <div class="header">
+                <button class="back-btn" onclick="goToDetail()">←</button>
+                <h1>時間を記録する</h1>
+                <p class="subtitle">一緒に過ごした大切な時間</p>
+            </div>
+            <div class="content">
+                <div class="form-group">
+                    <label>相手</label>
+                    <input type="text" value="母" readonly style="background:#f5f5f5">
+                </div>
+                <div class="form-group">
+                    <label>何をしましたか?</label>
+                    <select>
+                        <option>温泉</option>
+                        <option>食事</option>
+                        <option>写真整理</option>
+                        <option>散歩</option>
+                        <option>その他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>日付</label>
+                    <input type="date" value="2026-05-18">
+                </div>
+                <div class="form-group">
+                    <label>写真を追加（任意）</label>
+                    <span class="upload-btn">📷 写真を追加</span>
+                </div>
+                <div class="form-group">
+                    <label>満足度</label>
+                    <div class="rating">
+                        <span onclick="setRating(1)">⭐</span>
+                        <span onclick="setRating(2)">⭐</span>
+                        <span onclick="setRating(3)">⭐</span>
+                        <span onclick="setRating(4)">⭐</span>
+                        <span onclick="setRating(5)">⭐</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>一言メモ</label>
+                    <textarea placeholder="例：久しぶりに長く話せてよかった。次は秋にまた行きたい。"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>次にしたいこと（任意）</label>
+                    <textarea placeholder="例：秋にまた日帰りで出かけたい"></textarea>
+                </div>
+                <button class="btn-primary" onclick="saveRecord()">保存する</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goToScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goToHome() {
+            goToScreen('screen-home');
+        }
+
+        function goToDetail(person) {
+            goToScreen('screen-detail');
+        }
+
+        function goToTodoList() {
+            goToScreen('screen-todolist');
+        }
+
+        function goToSchedule() {
+            goToScreen('screen-schedule');
+        }
+
+        function goToRecord() {
+            goToScreen('screen-record');
+        }
+
+        function confirmSchedule() {
+            alert('✅ 予定を確定しました!\n\n5月18日(土)の予定がカレンダーに追加されました。\n1週間前にリマインドします。');
+            goToDetail();
+        }
+
+        function saveRecord() {
+            alert('💚 思い出を記録しました!\n\n母との温泉の記録が保存されました。\n素敵な時間でしたね。');
+            goToDetail();
+        }
+
+        function setRating(stars) {
+            const ratingDiv = event.currentTarget.parentElement;
+            const allStars = ratingDiv.querySelectorAll('span');
+            allStars.forEach((star, index) => {
+                if (index < stars) {
+                    star.textContent = '⭐';
+                } else {
+                    star.textContent = '☆';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
